@@ -3,7 +3,7 @@
 - 위 논문의 기술 과정은 미리 뽑아져있는 단어와 자막을 text파일로 포맷팅하여, train 데이터 셋의 영상과 학습시킨다.   
 - Test는 youtube에서 id를 가져와 text로 포맷팅하여, 프레임 단위로 위에서 학습시킨  VGG16 을 거쳐서 FEATURE를 뽑아내어 (.npy)를 생성한다. 다음으로 RNN 인 LSTM 을 통하여 input으로 .npy 를 받아서 또 다른 LSTM을 거쳐서 해당 프레임에 맞는 단어를 출력시킨다.  
 ---
-### How to Demo (해당 논문을 시현해보기 위해서 아래 링크를 
+### How to Demo (해당 논문을 시현해보기 위해서 아래 링크를 참조하였다.)
 1. Install all the packages mentioned in the 'Requirements' section for the smooth running of this project.
 2. Using [Vid2Url_Full.txt](text_files/Vid2Url_Full.txt), download the dataset clips from Youtube and store in <YOUTUBE_CLIPS_DIR>.
    * Example to use Vid2Url - {'vid1547': 'm1NR0uNNs5Y_104_110'}
