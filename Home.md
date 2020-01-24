@@ -6,4 +6,4 @@
 
 ### CONTENTS
 
-- S2VT - Sequence to Sequence Video to Tex
+- S2VT - Sequence to Sequence Video to Text
