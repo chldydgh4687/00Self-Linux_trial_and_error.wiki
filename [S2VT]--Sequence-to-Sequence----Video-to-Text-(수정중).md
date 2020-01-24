@@ -3,7 +3,12 @@
 - 위 논문의 기술 과정은 미리 뽑아져있는 단어와 자막을 text파일로 포맷팅하여, train 데이터 셋의 영상과 학습시킨다.   
 - Test는 youtube에서 id를 가져와 text로 포맷팅하여, 프레임 단위로 위에서 학습시킨  VGG16 을 거쳐서 FEATURE를 뽑아내어 (.npy)를 생성한다. 다음으로 RNN 인 LSTM 을 통하여 input으로 .npy 를 받아서 또 다른 LSTM을 거쳐서 해당 프레임에 맞는 단어를 출력시킨다. (decoding)
 - LSTM, encoding decoding 부분 정리중..  
----
+---  
+### S2VT Architecture
+![](https://raw.githubusercontent.com/chldydgh4687/LinuxGuide/master/wiki/S2VT/Arch_S2VT.png)
+![](https://github.com/chldydgh4687/LinuxGuide/blob/master/wiki/S2VT/S2VT.png?raw=true)
+---  
+
 ### How to Demo (해당 논문을 시현해보기 위해서 아래 링크를 참조하였다.)
 1. Install all the packages mentioned in the 'Requirements' section for the smooth running of this project.
 2. Using [Vid2Url_Full.txt](text_files/Vid2Url_Full.txt), download the dataset clips from Youtube and store in <YOUTUBE_CLIPS_DIR>.
@@ -21,7 +26,8 @@
 
 5. Run [training_vidcap.py](training_vidcap.py) with the number of epochs as a command line argument. eg. python training_vidcap.py 10
 
-6. Pass saved checkpoint files from Step 5 to [test_videocap.py](test_videocap.py) to run trained model on the validation set. (위와 똑같이 python training vidcap.py 14 로 진행하면된다.)
+6. Pass saved checkpoint files from Step 5 to [test_videocap.py](test_videocap.py) to run trained model on the validation set. (위와 똑같이 python training vidcap.py 14 로 진행하면된다.)  
+
 ---
 ### Paper : [https://vsubhashini.github.io/s2vt.html](https://vsubhashini.github.io/s2vt.html)
 
