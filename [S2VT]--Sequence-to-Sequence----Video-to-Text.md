@@ -1,8 +1,8 @@
 ### Abstract
 - 해당 논문은 Video to Text 로 video description 혹은 video-captioning 이라는 기술의 명칭으로 불린다. 데이터셋으로는 과적합을 피하기 위한 다양성을 통하여, 유트브 영상에 대한 (MSVD)데이터셋으로 구성되어있다.   
 - 위 논문의 기술 과정은 미리 뽑아져있는 단어와 자막을 text파일로 포맷팅하여, train 데이터 셋의 영상과 학습시킨다.   
-- Test는 youtube에서 id를 가져와 text로 포맷팅하여, 프레임 단위로 위에서 학습시킨  VGG16 을 거쳐서 FEATURE를 뽑아내어 (.npy)를 생성한다. 다음으로 RNN 인 LSTM 을 통하여 input으로 .npy 를 받아서 또 다른 LSTM을 거쳐서 해당 프레임에 맞는 단어를 출력시킨다. (decoding)
-- LSTM, encoding decoding 부분 정리중..  
+- Test는 youtube에서 id를 가져와 text로 포맷팅하여, 프레임 단위로 위에서 학습시킨  VGG16 을 거쳐서 FEATURE를 뽑아내어 (.npy)를 생성한다. 다음으로 RNN 인 LSTM 을 2개의 layer를 통하여 하나의 LSTM은 input으로 .npy 를 받아서 또 다른 LSTM을 거쳐서 해당 프레임에 맞는 단어를 출력시킨다. 
+- 더 자세히 풀어보자면, 인코딩 과정에서 LSTM 의 첫 레이어를 통하여 영상의 FRAME의 FEATURE 벡터를 받고, 이를 통하여 3.1 (2) 주어진 함수를 통하여 null<pad>와 hidden representation, 즉 영상 프레임을 사슬처럼 잇는다.(encoding_stage) 인코딩 과정이 끝나면(주어진 프레임이 끝날 경우), <BOS>란 태그가 주어지며, 인코딩에서 했던 사슬을 parameter θ(세타) 식과 (5)에 해당하는 softmax 함수에 의하여, <EOS> 가 토큰을 받을 때까지 벡터에 해당하는 단어를 병합한다. (decoding_stage)      
 ---  
 ### S2VT Architecture
 ![](https://raw.githubusercontent.com/chldydgh4687/LinuxGuide/master/wiki/S2VT/Arch_S2VT.png)
