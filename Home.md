@@ -2,8 +2,9 @@
 
 ### ABSTRACT
 
-이 곳은 여러 네트워크의 이해를 공유 및 저장하려고 쓰는 WIKI 입니다.
+공부했던 것을 저장하고 공유하는 자리입니다!
 
 ### CONTENTS
 
-- S2VT - Sequence to Sequence Video to Text
+- S2VT : Sequence to Sequence Video to Text
+- Docker ( 리눅스 서버 관리 )
