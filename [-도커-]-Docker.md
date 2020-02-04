@@ -12,3 +12,9 @@
 - 이를 이용해서 복제 USER 용 컨테이너를 준다.
 - USER 컨테이너에서 SSH 서버를 설치하고 프로그램을 통해 원격 접속을 한다.
 - 원본은 고정으로 두고 완료한 프로젝트는 HUB에 올리고 필요할 때마다 꺼내 쓴다.
+
+---
+  
+## reference
+
+link : [https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html](https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html)
