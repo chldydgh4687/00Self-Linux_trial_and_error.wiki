@@ -15,6 +15,22 @@
 
 ---
   
+1. 서버 이미지화 시키기
+```
+$ sudo su
+# tar --numeric-owner --exclude=/proc --exclude=/sys -cvf test-ubuntu.tar /
+```
+2. docker 서버로 tar 파일을 복사 후 docker에 import
+```
+# cat test-ubuntu.tar | docker import - test-ubuntu test-ubuntu
+```
+  
+3. import 정상 확인
+```
+# docker run -i -t test-ubuntu cat /etc/redhat-release
+```
+---
+
 ## Reference
 
 link : [https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html](https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html)
