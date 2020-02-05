@@ -6,15 +6,18 @@
 ---
 
 ## 서버 구성 단계(시험 단계)
-<center><img src="https://github.com/chldydgh4687/LinuxGuide/blob/master/wiki/Docker/docker.jpg?raw=true" width="500">
+<center><img src="https://github.com/chldydgh4687/LinuxGuide/blob/master/wiki/Docker/%EB%8F%84%EC%BB%A4%EC%84%9C%EB%B2%84.PNG?raw=true?raw=true" width="1000">
   
 - 기존의 18.04(cuda가 설치된 서버)를 이미지화 시킨 상태를 HUB에 원본으로 올린다.
 - 이를 이용해서 복제 USER 용 컨테이너를 준다.
-- USER 컨테이너에서 SSH 서버를 설치하고 프로그램을 통해 원격 접속을 한다.
+- 기존의 서버에 SSH를 설치하여 유저를 분배한다.
+- 유저를 분배한 후에 유저는 자기가 쓰는 CUDA가 복사된 CONTAINER에서 논다.
 - 원본은 고정으로 두고 완료한 프로젝트는 HUB에 올리고 필요할 때마다 꺼내 쓴다.
-
+- 잘못된 컨테이너는 지우고 다시 원본 이미지를 받아 꺼내 사용한다.
 ---
   
+## 서버를 위한 OS 복제
+
 1. 서버 이미지화 시키기
 ```
 $ sudo su
