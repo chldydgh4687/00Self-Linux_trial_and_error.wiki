@@ -31,7 +31,7 @@ $ sudo su
   
 3. import 정상 확인
 ```
-# docker run -i -t test-ubuntu cat /etc/redhat-release
+# docker run -i -t test-ubuntu cat /etc/os-release
 ```
 ---
 
