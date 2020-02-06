@@ -17,24 +17,6 @@
 - 잘못된 컨테이너는 지우고 다시 원본 이미지를 받아 꺼내 사용한다.
 ## - 컨테이너에서 cuda 설정이 아나콘다 lib 으로 되어있고, 설치된 아나콘다로 이동하지 못해서 문제가 생김.(보류) 
 ---
-  
-## 서버를 위한 OS 복제
-
-1. 서버 이미지화 시키기
-```
-$ sudo su
-# tar --numeric-owner --exclude=/proc --exclude=/sys -cvf test-ubuntu.tar /
-```
-2. docker 서버로 tar 파일을 복사 후 docker에 import
-```
-# cat test-ubuntu.tar | docker import - test-ubuntu test-ubuntu
-```
-  
-3. import 정상 확인
-```
-# docker run -i -t test-ubuntu cat /etc/os-release
-```
----
 
 ## Reference
 
