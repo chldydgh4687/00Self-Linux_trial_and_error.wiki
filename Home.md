@@ -8,3 +8,4 @@
 
 - S2VT : Sequence to Sequence Video to Text
 - Docker ( 리눅스 서버 관리 )
+- Coco-caption : Video_Description_Evaluation
