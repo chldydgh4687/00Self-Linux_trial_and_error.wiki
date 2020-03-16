@@ -21,14 +21,14 @@
 git clone -b recurrent --single-branch https://github.com/vsubhashini/caffe.git
 ```
 3. 해당 clone된 caffe의 s2vt 풀더를 원래 home 풀더에 설치된 caffe를 설치한 풀더의 examples풀더로 넣는다.
-3. ./get_s2vt.sh(val.txt, caffemodel다운) , ./download_data.sh(미리 feature가 뽑힌 data.txt) 이용하여 다운로드 하지 말고(명령어로는 완벽히 다운이 안되는 문제가 있음), 수동으로 paper_home 링크에서 [MSVD Data: Pre-processed MSVD Video Data](https://www.dropbox.com/sh/whatkfg5mr4dr63/AACKCO3LwSsHK4_GOmHn4oyYa?dl=0) 의 파일을 모두 받는다.
-4. vgg.caffemodel 은 snapshots으로 옮긴다., yt_*.txt들은 data 풀더를 생성하여 넣는다.
-5. paper_home에서 [PROCESSED_DATA](https://www.dropbox.com/sh/4ecwl7zdha60xqo/AAC_TAsR7SkEYhkSdAFKcBlMa?dl=0) 곳에서 학습과 coco 평가를 할 정답 파일. sents_test_lc_nopunc.txt , sents_train_lc_nopunc.txt, sents_val_lc_nopunc.txt 파일들을 data 풀더에 다운받는다.
-3. 이 후 해당 s2vt 경로에서 다음 명령어를 실행시켜서, yt_train, yt_val 로 미리 뽑아진 벡터 .txt 파일을 caffe 네트워크의 인풋이 되는 hdf5 data로 변환해준다.(풀더가 생기지 않는 오류가 있을 수 있다.no directory 이 생기는 경우 풀더를 생성해준다.)
+4. ./get_s2vt.sh(val.txt, caffemodel다운) , ./download_data.sh(미리 feature가 뽑힌 data.txt) 이용하여 다운로드 하지 말고(명령어로는 완벽히 다운이 안되는 문제가 있음), 수동으로 paper_home 링크에서 [MSVD Data: Pre-processed MSVD Video Data](https://www.dropbox.com/sh/whatkfg5mr4dr63/AACKCO3LwSsHK4_GOmHn4oyYa?dl=0) 의 파일을 모두 받는다.
+5. vgg.caffemodel 은 snapshots으로 옮긴다., yt_*.txt들은 data 풀더를 생성하여 넣는다.
+6. paper_home에서 [PROCESSED_DATA](https://www.dropbox.com/sh/4ecwl7zdha60xqo/AAC_TAsR7SkEYhkSdAFKcBlMa?dl=0) 곳에서 학습과 coco 평가를 할 정답 파일. sents_test_lc_nopunc.txt , sents_train_lc_nopunc.txt, sents_val_lc_nopunc.txt 파일들을 data 풀더에 다운받는다.
+7. 이 후 해당 s2vt 경로에서 다음 명령어를 실행시켜서, yt_train, yt_val 로 미리 뽑아진 벡터 .txt 파일을 caffe 네트워크의 인풋이 되는 hdf5 data로 변환해준다.(풀더가 생기지 않는 오류가 있을 수 있다.no directory 이 생기는 경우 풀더를 생성해준다.)
 ```
 python framefc7_stream_text_to_hdf5_data.py
 ```
-4. 이제 트레이닝을 한다. s2vt.prototxt 로 가서 hdf5 변환할 때 초기값에 따라 32 16 으로 되는데, 본인은 16으로 되어서 다음 밑의 코드에서 hdf5_data_param 경로와 layer dim 사이즈 중에 첫 input을 16으로 했다.
+8. 이제 트레이닝을 한다. s2vt.prototxt 로 가서 hdf5 변환할 때 초기값에 따라 32 16 으로 되는데, 본인은 16으로 되어서 다음 밑의 코드에서 hdf5_data_param 경로와 layer dim 사이즈 중에 첫 input을 16으로 했다.
 ```
 name: "s2vt"
 layer {
@@ -93,13 +93,13 @@ layer {
   }
 }
 ```
-5. caffe는 다음과 같은 명령어로 학습을 시킨다. (본인의 caffe는 home에 설치)
+9. caffe는 다음과 같은 명령어로 학습을 시킨다. (본인의 caffe는 home에 설치)
 ```
 $~(caffe를 설치한 경로)/build/tools/caffe train --solver ./s2vt_solver.prototxt
 $~/caffe/build/tools/caffe train --solver ./s2vt_solver.prototxt
 ```
 
-6. TEST 는 Run the captioner에 써져있는 것처럼
+10. TEST 는 Run the captioner에 써져있는 것처럼
 ```
 python s2vt_captioner.py -m (5번 과정에서 나온 .caffemodel의 filename)
 ```
@@ -111,7 +111,7 @@ $python s2vt_captioner.py -m s2vt_solver_iter_25000
 ```
 $python s2vt_captioner.py -m s2vt_solver_iter_25000 -t
 ```
-7. 결과 .txt는 results에 다음과 같이 예측 문장을 가진 test.s2vt_solver_iter_25000_beam_size_1.txt 파일이 생성
+11. 결과 .txt는 results에 다음과 같이 예측 문장을 가진 test.s2vt_solver_iter_25000_beam_size_1.txt 파일이 생성
 ```
 (일부 내용)
 beam_size_1	vid1781	A small bear is walking on the ground.
@@ -156,6 +156,11 @@ $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents
 ```
 $python run_evaluations.py -i results/test.s2vt_solver_iter_25000_beam_size_1.txt -r data/sents_test_lc_nopunc.json
 ```
+---
+### 돌려보고 난 후의 s2vt 풀더
+![](https://github.com/chldydgh4687/LinuxGuide/blob/master/wiki/S2VT/contents.png?raw=true)
+- hdf5/buffer_16_s2vt_80/train_batches 의 풀더 내  
+![](https://raw.githubusercontent.com/chldydgh4687/LinuxGuide/master/wiki/S2VT/hdf5.png)
 --- 
 ### Reference : [https://github.com/vijayvee/video-captioning](https://github.com/vijayvee/video-captioning)
 
