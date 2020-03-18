@@ -186,7 +186,7 @@ $apt-get install default-jdk
 $apt-get install unzip
 $./get_stanford_models.sh
 ```
-3. [https://github.com/vsubhashini/caption-eval](https://github.com/vsubhashini/caption-eval)에서 clone을 다운받아 s2vt풀더에 소스코드 붙여넣는다.
+3. [https://github.com/vsubhashini/caption-eval](https://github.com/vsubhashini/caption-eval)에서 clone을 다운받아 s2vt풀더에 create_json_references.py 과 run_evaluation.py를 붙여넣는다.
 4. test를 평가하고 싶다면 다음과 같은 명령어로 test 정답 문장을 json 파일로 변환시킨다.
 ```
 $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents_test_lc_nopunc.json
