@@ -176,13 +176,22 @@ beam_size_1	vid1412	A man is playing with the house.
 ```
 ---
 ### coco-evaluation 평가 방법
+0. 필요한 요구조건을 설치한다.
+```
+$apt-get install default-jdk
+```
 1. [https://github.com/tylin/coco-caption](https://github.com/tylin/coco-caption) 에서 clone을 다운받아 s2vt풀더에 붙여넣는다.
-2. [https://github.com/vsubhashini/caption-eval](https://github.com/vsubhashini/caption-eval)에서 clone을 다운받아 s2vt풀더에 소스코드 붙여넣는다.
-3. test를 평가하고 싶다면 다음과 같은 명령어로 test 정답 문장을 json 파일로 변환시킨다.
+2. coco-caption 풀더로 가서 unzip을 다운받고 SPICE 점수를 실행하기위해서 ./get_stanford_models.sh 를 설치
+```
+$apt-get install unzip
+$./get_stanford_models.sh
+```
+3. [https://github.com/vsubhashini/caption-eval](https://github.com/vsubhashini/caption-eval)에서 clone을 다운받아 s2vt풀더에 소스코드 붙여넣는다.
+4. test를 평가하고 싶다면 다음과 같은 명령어로 test 정답 문장을 json 파일로 변환시킨다.
 ```
 $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents_test_lc_nopunc.json
 ```
-4. 다음과 같은 명령어로 예측한 test 문장이 얼마나 test 정답과 유사한지 coco 점수 항목으로 평가된다.
+5. 다음과 같은 명령어로 예측한 test 문장이 얼마나 test 정답과 유사한지 coco 점수 항목으로 평가된다.
 ```
 $python run_evaluations.py -i results/test.s2vt_vgg_rgb_beam_size_1.txt -r data/sents_test_lc_nopunc.json
 ```
