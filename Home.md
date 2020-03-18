@@ -7,5 +7,5 @@
 ### CONTENTS
 
 - S2VT : Sequence to Sequence Video to Text
-- Docker ( 리눅스 서버 관리 )
+- Docker_cuda_server : Deepo
 - Coco-caption : Video_Description_Evaluation
