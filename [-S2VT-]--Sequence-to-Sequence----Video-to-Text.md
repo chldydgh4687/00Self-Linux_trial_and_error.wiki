@@ -186,11 +186,6 @@ $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents
 ```
 $python run_evaluations.py -i results/test.s2vt_vgg_rgb_beam_size_1.txt -r data/sents_test_lc_nopunc.json
 ```
----
-### 돌려보고 난 후의 s2vt 풀더
-![](https://github.com/chldydgh4687/LinuxGuide/blob/master/wiki/S2VT/contents.png?raw=true)
-- hdf5/buffer_16_s2vt_80/train_batches 의 풀더 내  
-![](https://raw.githubusercontent.com/chldydgh4687/LinuxGuide/master/wiki/S2VT/hdf5.png)
 --- 
 ### Reference : [https://github.com/vijayvee/video-captioning](https://github.com/vijayvee/video-captioning)
 
