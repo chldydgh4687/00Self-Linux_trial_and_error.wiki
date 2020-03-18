@@ -9,9 +9,112 @@ docker_hub_link : [https://hub.docker.com/r/ufoym/deepo/tags?page=1](https://hub
 ( 서버 만드는데 헤매고있던 저한테 알려주신 세종대학교 최유경 교수님께 감사를 표합니다. )
 ---
 ## How to use deepo
+ex) 위의 s2vt 예제로 설명한다.
+1. deepo를 이용하기 전에 그래픽 cuda를 이용하려면 docker 와 nvidia-docker를 설치해야한다.
+- docker 설치
+```
+$curl -fsSL https://get.docker.com/ | sudo sh
+
+#다음은 sudo docker에 sudo를 붙이지 않고 사용하기위한 권한 명령어이다.
+$sudo usermod -aG docker $USER            # 현재 접속중인 사용자에게 권한주기
+$sudo usermod -aG docker your-user        # your-user 사용자에게 권한주기
+```
+- docker 삭제
+- link : [https://askubuntu.com/questions/935569/how-to-completely-uninstall-docker](https://askubuntu.com/questions/935569/how-to-completely-uninstall-docker)
+```
+To completely uninstall Docker:
+
+Step 1
+
+$ dpkg -l | grep -i docker
+
+To identify what installed package you have:
+
+Step 2
+
+$sudo apt-get purge -y docker-engine docker docker.io docker-ce  
+$sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce  
+
+The above commands will not remove images, containers, volumes, or user created configuration files on your host. If you wish to delete all images, containers, and volumes run the following commands:
+
+$sudo rm -rf /var/lib/docker /etc/docker
+$sudo rm /etc/apparmor.d/docker
+$sudo groupdel docker
+$sudo rm -rf /var/run/docker.sock
+```
+
+- nvidia-docker 설치 
+- link : [https://github.com/NVIDIA/nvidia-docker](https://github.com/NVIDIA/nvidia-docker)
+```
+# Add the package repositories
+distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
+curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+
+sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
+sudo systemctl restart docker
+```
+2. 서버에서 원하는 이미지를 가져온다. 
+link : [https://hub.docker.com/r/ufoym/deepo/tags](https://hub.docker.com/r/ufoym/deepo/tags)
+```
+$docker pull ufoym/deepo:(tags)
+$docker pull ufoym/deepo:caffe-py27-cu80
+```
+  
+3. 이미지에 관한 명령어
+```
+#목록확인
+$docker images
+
+#삭제
+$docker rmi (images_id)
+$docker rmi -f (images_id)
+```
+
+4. 컨테이너 실행
+```
+#보통의 경우
+$docker run -it (images_id)
+
+#gpu버전의 경우(nvidia-docker)
+$docker run --gpus all -it (images_id) bash
+
+#해당 컨테이너로 안들어가는 경우 엔터를 눌러본다.
+```
+
+5. deepo 컨테이너의 구성 (기준 : caffe-py27-cu80)
+- ./usr/local
+cuda와 lib 파일이 있음
+- ./usr/local/bin
+caffe의 학습을 하는 caffe.cpp 파일 
+
+6. 컨테이너 명령어
+```
+#컨테이너 목록 확인
+$docker ps -a          #전체 컨테이너 확인
+$docker ps             #실행중인 컨테이너만 확인
+
+#컨테이너 실행
+4번 참고
+
+#컨테이너 삭제
+$docker rm (container id1), (container id2)    #복수 개 삭제
+$docker rm `docker ps -a -q`  #모두 삭제
+
+#컨테이너 종료(컨테이너에서)
+#exit
+
+#종료 후에는 컨테이너 다시 시작 혹은 재실행해야한다.
+$docker start (container id)
+$docker restart (container id)
+
+#시작 및 재실행이후 컨테이너에 접속.
+$docker attach (container id)
+
+```
 
 ---
 
 ## Reference
-
+link : [http://ufoym.com/deepo](http://ufoym.com/deepo)
 link : [https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html](https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html)
