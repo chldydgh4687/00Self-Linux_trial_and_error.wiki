@@ -196,6 +196,8 @@ $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents
 $python run_evaluations.py -i results/test.s2vt_vgg_rgb_beam_size_1.txt -r data/sents_test_lc_nopunc.json
 ```
 --- 
+# 위의 코드가 안됬었을 때, 시도했던 다른 분의 코드
+
 ### Reference : [https://github.com/vijayvee/video-captioning](https://github.com/vijayvee/video-captioning)
 
 ### How to Demo (해당 논문을 시현해보기 위해서 위 링크를 참조하였다.)
@@ -218,6 +220,4 @@ $python run_evaluations.py -i results/test.s2vt_vgg_rgb_beam_size_1.txt -r data/
 6. Pass saved checkpoint files from Step 5 to [test_videocap.py](test_videocap.py) to run trained model on the validation set. (위와 똑같이 python training vidcap.py 14 로 진행하면된다.)  
 
 ---
-
-
 
