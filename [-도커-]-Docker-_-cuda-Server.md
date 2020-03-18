@@ -6,7 +6,7 @@
 ## [deepo](http://ufoym.com/deepo/) 
 docker_hub_link : [https://hub.docker.com/r/ufoym/deepo/tags?page=1](https://hub.docker.com/r/ufoym/deepo/tags?page=1)
 - 위의 어려움으로 인해서 이러한 서버들을 만들지않고도 MIT에서 여러가지 버전들을 dockerhub를 통해 제공하고있다.  
-( 서버 만드는데 헤매고있던 저한테 알려주신 세종대학교 최유경 교수님께 감사를 표합니다. )
+( 서버 만드는데 헤매고있던 저한테 알려주신 세종대학교 최유경 교수님께 감사드립니다. )
 ---
 ## How to use deepo
 ex) 위의 s2vt 예제로 설명한다.
@@ -99,7 +99,7 @@ $docker ps             #실행중인 컨테이너만 확인
 
 #컨테이너 삭제
 $docker rm (container id1), (container id2)    #복수 개 삭제
-$docker rm `docker ps -a -q`  #모두 삭제
+$docker rm `docker ps -a -q`                   #모두 삭제
 
 #컨테이너 종료(컨테이너에서)
 #exit
