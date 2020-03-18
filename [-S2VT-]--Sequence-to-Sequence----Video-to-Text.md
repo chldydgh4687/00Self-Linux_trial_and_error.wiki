@@ -181,7 +181,7 @@ beam_size_1	vid1412	A man is playing with the house.
 $apt-get install default-jdk
 ```
 1. [https://github.com/tylin/coco-caption](https://github.com/tylin/coco-caption) 에서 clone을 다운받아 s2vt풀더에 붙여넣는다.
-2. coco-caption 풀더로 가서 unzip을 다운받고 SPICE 점수를 실행하기위해서 ./get_stanford_models.sh 를 설치
+2. coco-caption 풀더로 가서 unzip을 다운받고 SPICE 점수를 실행하기위해서 ./get_stanford_models.sh 를 실행
 ```
 $apt-get install unzip
 $./get_stanford_models.sh
@@ -195,8 +195,23 @@ $python create_json_references.py -i data/sents_test_lc_nopunc.txt -o data/sents
 ```
 $python run_evaluations.py -i results/test.s2vt_vgg_rgb_beam_size_1.txt -r data/sents_test_lc_nopunc.json
 ```
+6. 그래도 SPICE에서 문제가 발생할 경우 
+- coco-caption 풀더에서 eval.py 에 spice 평가를 하는 부분을 없앤다. 
+```
+# =================================================
+        # Set up scorers
+        # =================================================
+        print 'setting up scorers...'
+        scorers = [
+            (Bleu(4), ["Bleu_1", "Bleu_2", "Bleu_3", "Bleu_4"]),
+            (Meteor(),"METEOR"),
+            (Rouge(), "ROUGE_L"),
+            (Cider(), "CIDEr"),
+        ]  # type: List[Union[Tuple[Bleu, List[str]], Tuple[Meteor, str], Tuple[Rouge, str], Tuple[Cider, str]]]
+```
+- 본인은 spice.py 의 88번재 줄에서 keyError 라 나서 try: 오류구문 except: pass 를 이용했다.
 --- 
-# 위의 코드가 안됬었을 때, 시도했던 다른 분의 코드
+# 논문의 코드가 안됬었을 때, 시도했던 다른 분의 코드
 
 ### Reference : [https://github.com/vijayvee/video-captioning](https://github.com/vijayvee/video-captioning)
 
