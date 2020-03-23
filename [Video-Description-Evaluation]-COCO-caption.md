@@ -17,6 +17,7 @@
 - C : candidate caption 예측된 caption
 - S : reference caption 답안 caption
 - n-gram : a set of one or more ordered words 하나 혹은 더 많이 배열된 단어들의 세트, 여기서는 1~4까지의 단어들로 만들어진다.
+---
 
 ### BLEU  
 - 배열되는 단어(n-grame)들의 유사도에 대한 지표 길이가 길어지는 문장의 비교가 결과가 좋지않다.
@@ -29,7 +30,7 @@
 -The CIDEr metric measures consensus in image captions by performing a Term Frequency Inverse Document Frequency(TF-IDF) weighting for each n-gram.
 - 가중치를 통해서 단어 정보의 의미성을 판단. 이는 후보 캡셔과 답안 캡션들 사이의 코사인 평균의 유사성을 사용하여 나오는 cost 이다.
 
-
+---
 
 s2vt link: [https://github.com/vsubhashini/caffe/tree/recurrent/examples/s2vt](https://github.com/vsubhashini/caffe/tree/recurrent/examples/s2vt)  
 s2vt coco-caption link : [https://github.com/vsubhashini/caption-eval](https://github.com/vsubhashini/caption-eval)  
