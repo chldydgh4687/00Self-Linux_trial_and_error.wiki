@@ -2,7 +2,13 @@
 ### coco-caption Paper : [https://arxiv.org/pdf/1504.00325.pdf](https://arxiv.org/pdf/1504.00325.pdf)
 
 ---
-
+requirements
+```
+$apt-get update
+$apt-get install python-tk
+$apt install default-jre
+```
+---
 ### Captioning을 평가하는 기준
 
 - BLEU
