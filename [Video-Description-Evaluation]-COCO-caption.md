@@ -54,7 +54,7 @@ gts(predicted.json) 과 res(references.json)에는 각각 같은 imageid가 있�
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/v4.png)
 ### extracted_v4  (iter 10000)
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/ev4.png)
-### extracted_v4_trial2 (iter 10000)
+### extracted_v4_trial1 (iter 10000)
 - CIDEr : 64.7
 - bleu_4: 40.7
 - bleu_3: 51.5
@@ -62,3 +62,12 @@ gts(predicted.json) 과 res(references.json)에는 각각 같은 imageid가 있�
 - bleu_1: 75.2
 - Rouge_L: 66.9
 - METEOR : 30.9
+### extracted_v4_trial2 (iter 10000)
+- CIDEr : 69.1
+- bleu_4: 41.7
+- bleu_3: 52.5
+- bleu_2: 62.9
+- bleu_1: 76.5
+- Rouge_L: 67.4
+- METEOR : 31.5
+
