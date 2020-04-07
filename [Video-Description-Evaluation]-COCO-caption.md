@@ -46,11 +46,19 @@ s2vt coco-caption link : [https://github.com/vsubhashini/caption-eval](https://g
 AssertError 함수에 나는 조건 에러로 json 으로 변환되는 keys 는 imageid를 나타내며,
 gts(predicted.json) 과 res(references.json)에는 각각 같은 imageid가 있어야한다. 
 ---
-- s2vt_paper(vgg)  
+### s2vt_paper(vgg)  
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/s2vt_paper.png)
-- vgg  
+### vgg  
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/s2vt.png)
-- Downloaded_v4  
+### Downloaded_v4  
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/v4.png)
-- extracted_v4  
+### extracted_v4  (iter 10000)
 ![](https://raw.githubusercontent.com/chldydgh4687/Video-captioning/master/wiki/S2VT/ev4.png)
+### extracted_v4_trial2 (iter 10000)
+- CIDEr : 64.7
+- bleu_4: 40.7
+- bleu_3: 51.5
+- bleu_2: 62.0
+- bleu_1: 75.2
+- Rouge_L: 66.9
+- METEOR : 30.9
