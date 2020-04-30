@@ -9,7 +9,7 @@ docker_hub_link : [https://hub.docker.com/r/ufoym/deepo/tags?page=1](https://hub
 - 위의 어려움으로 인해서 이러한 서버들을 만들지않고도 MIT에서 여러가지 버전들을 dockerhub를 통해 제공하고있다.  
 ( 서버 만드는데 헤매고있던 저한테 알려주신 세종대학교 최유경 교수님께 감사드립니다. )
 ---
-## How to use deepo
+## How to use deepo (linux.ver : 18.04)
 ex) 위의 s2vt 예제로 설명한다.
 1. deepo를 이용하기 전에 그래픽 cuda를 이용하려면 docker 와 nvidia-docker를 설치해야한다.
 - docker 설치
@@ -119,3 +119,13 @@ $docker attach (container id)
 ## Reference
 link : [http://ufoym.com/deepo](http://ufoym.com/deepo)  
 link : [https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html](https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html)
+
+---
+
+# 리눅스 20.04 LTS 
+```
+$sudo apt install docker.io
+$sudo systemctl enable --now docker
+$sudo usermod -aG docker 'username'
+$docker --version
+```
