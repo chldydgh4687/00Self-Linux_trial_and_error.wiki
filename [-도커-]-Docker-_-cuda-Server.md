@@ -75,10 +75,10 @@ $docker rmi -f (images_id)
 4. 컨테이너 실행
 ```
 #보통의 경우
-$docker run -it (images_id)
+$docker run --name $컨테이너이름 -it (images_id)
 
 #gpu버전의 경우(nvidia-docker)
-$docker run --gpus all -it (images_id) bash
+$docker run --gpus all --name $컨테이너이름 -it (images_id) bash
 
 #해당 컨테이너로 안들어가는 경우 엔터를 눌러본다.
 ```
